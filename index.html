@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angkor Dev | Neo-Brutal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f0f0f0; /* Light gray background */
+            --main-color: #bc93f5; /* Light Purple */
+            --accent-blue: #a5b4fc; /* Soft Blue */
+            --accent-pink: #f9a8d4; /* Soft Pink */
+            --border-color: #1a1a1a; /* Near Black */
+            --shadow-color: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--border-color);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        .font-mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Neo-Brutalist Utilities */
+        .brutal-border {
+            border: 3px solid var(--border-color);
+        }
+
+        .brutal-shadow {
+            box-shadow: 6px 6px 0px 0px var(--shadow-color);
+            transition: all 0.2s ease;
+        }
+        
+        .brutal-shadow:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px var(--shadow-color);
+        }
+
+        .brutal-shadow:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px var(--shadow-color);
+        }
+
+        .brutal-shadow-sm {
+            box-shadow: 4px 4px 0px 0px var(--shadow-color);
+        }
+
+        .brutal-card {
+            background: white;
+            border: 3px solid var(--border-color);
+            box-shadow: 8px 8px 0px 0px var(--shadow-color);
+        }
+
+        .brutal-btn {
+            background-color: var(--main-color);
+            border: 3px solid var(--border-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 4px 4px 0px 0px var(--shadow-color);
+            transition: all 0.1s ease;
+            display: inline-block; /* Ensure links look like buttons */
+            text-align: center;
+        }
+
+        .brutal-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px var(--shadow-color);
+            filter: brightness(1.05);
+        }
+
+        .brutal-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px var(--shadow-color);
+        }
+
+        .brutal-input {
+            width: 100%;
+            border: 3px solid var(--border-color);
+            padding: 1rem;
+            font-family: 'Space Mono', monospace;
+            font-weight: bold;
+            box-shadow: 4px 4px 0px 0px var(--shadow-color);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .brutal-input:focus {
+            box-shadow: 6px 6px 0px 0px var(--shadow-color);
+            transform: translate(-2px, -2px);
+        }
+
+        /* Custom Details/Summary Styles */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: sweep .2s ease-in-out;
+        }
+        @keyframes sweep {
+            0%    {opacity: 0; transform: translateY(-10px)}
+            100%  {opacity: 1; transform: translateY(0)}
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-marquee {
+            animation: marquee 15s linear infinite;
+        }
+
+        /* Pattern Background */
+        .bg-pattern {
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+
+        /* Grainy Noise Overlay */
+        .bg-noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Scroll Reveal Effect ("The Slam") */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px) rotate(2deg);
+            transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0) rotate(0);
+        }
+
+        /* Staggered delays for grid items */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Glitch Animation */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .hover-glitch:hover {
+            animation: glitch 0.2s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: var(--main-color);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff;
+            border-left: 3px solid var(--border-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--main-color);
+            border: 3px solid var(--border-color);
+        }
+        
+        /* Typing Cursor Animation */
+        .typing-cursor::after {
+            content: '█';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 bg-pattern pointer-events-none z-0"></div>
+    
+    <!-- Noise Overlay -->
+    <div class="bg-noise"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white border-b-4 border-black px-4 py-3">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div id="chaos-trigger" class="flex items-center gap-2 cursor-pointer select-none active:scale-95 transition-transform" title="Click for CHAOS MODE">
+                <div class="w-10 h-10 bg-purple-400 border-2 border-black flex items-center justify-center font-bold text-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] group">
+                    <span class="group-hover:animate-spin">AD</span>
+                </div>
+                <span class="font-bold text-xl tracking-tighter">ANGKOR<span class="text-purple-600">DEV</span></span>
+            </div>
+            
+            <div class="hidden md:flex gap-6 font-bold font-mono text-sm">
+                <a href="#home" class="hover:underline decoration-2 underline-offset-4 decoration-purple-500">HOME</a>
+                <a href="#communities" class="hover:underline decoration-2 underline-offset-4 decoration-blue-500">SQUADS</a>
+                <a href="#rituals" class="hover:underline decoration-2 underline-offset-4 decoration-yellow-500">RITUALS</a>
+                <a href="#bounties" class="hover:underline decoration-2 underline-offset-4 decoration-red-500">BOUNTIES</a>
+                <a href="#store" class="hover:underline decoration-2 underline-offset-4 decoration-pink-500">STORE</a>
+                <a href="#vault" class="hover:underline decoration-2 underline-offset-4 decoration-black">VAULT</a>
+            </div>
+
+            <button class="brutal-btn px-6 py-2 text-sm">
+                Join Discord
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-24 pb-20">
+        
+        <!-- Hero Section -->
+        <section id="home" class="max-w-7xl mx-auto px-4 mb-24">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="w-full md:w-2/3 reveal-on-scroll">
+                    <div class="inline-block bg-yellow-300 border-2 border-black px-3 py-1 font-bold text-xs mb-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transform -rotate-2">
+                        FULL STACK DEVELOPERS
+                    </div>
+                    <!-- Glitch effect added here -->
+                    <h1 class="hover-glitch cursor-default text-6xl md:text-8xl font-bold leading-none mb-6 tracking-tighter transition-colors">
+                        WE BUILD <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600" style="-webkit-text-stroke: 2px black;">CHAOS</span> & <br>
+                        CODE.
+                    </h1>
+                    <p class="text-xl font-medium mb-8 max-w-lg border-l-4 border-black pl-4 bg-white/50 py-2">
+                        The digital home of the <strong>C18 Community</strong> and <strong>NONO GANG</strong>. We break things, fix them, and then break them again.
+                    </p>
+                    <div class="flex gap-4">
+                        <button class="brutal-btn px-8 py-4 text-lg bg-black text-white hover:text-white border-black">
+                            Explore Projects
+                        </button>
+                        <button onclick="triggerChaos()" class="px-8 py-4 text-lg font-bold border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-x-[0px] active:translate-y-[0px] active:shadow-none">
+                            Act like a bot
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hero Image / Graphic -->
+                <div class="w-full md:w-1/3 reveal-on-scroll delay-200">
+                    <div class="brutal-card p-4 rotate-3 hover:rotate-0 transition-transform duration-300">
+                        <div class="aspect-square bg-gray-100 border-2 border-black relative overflow-hidden group">
+                             <!-- Using a placeholder image since Pinterest links can be unstable -->
+                             <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                             <div class="absolute inset-0 bg-purple-500/20 mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="mt-4 font-mono font-bold text-center">
+                            // SYSTEM_READY
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Strip -->
+        <div class="bg-black text-white border-y-4 border-black py-4 mb-24 overflow-hidden whitespace-nowrap">
+            <div class="animate-marquee inline-block font-mono font-bold text-2xl">
+                ANGKOR DEV • FULL STACK • REACT • NODE • DISCORD BOTS • C18 COMMUNITY • NONO GANG • CHAOS MODE • ANGKOR DEV • FULL STACK • REACT • NODE • DISCORD BOTS • C18 COMMUNITY • NONO GANG • CHAOS MODE •
+            </div>
+        </div>
+
+        <!-- STATS BAR -->
+        <section class="max-w-7xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white border-2 border-black p-4 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="text-4xl font-bold font-mono">14k+</div>
+                    <div class="text-xs font-bold bg-black text-white inline-block px-2 py-1 mt-2 transform -rotate-1">COMMITS</div>
+                </div>
+                <div class="bg-white border-2 border-black p-4 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="text-4xl font-bold font-mono">99%</div>
+                    <div class="text-xs font-bold bg-purple-500 text-white inline-block px-2 py-1 mt-2 transform rotate-2">UPTIME</div>
+                </div>
+                <div class="bg-white border-2 border-black p-4 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="text-4xl font-bold font-mono">500+</div>
+                    <div class="text-xs font-bold bg-blue-500 text-white inline-block px-2 py-1 mt-2 transform -rotate-2">BUGS (FEATURES)</div>
+                </div>
+                <div class="bg-white border-2 border-black p-4 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="text-4xl font-bold font-mono">∞</div>
+                    <div class="text-xs font-bold bg-pink-500 text-white inline-block px-2 py-1 mt-2 transform rotate-1">CAFFEINE</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE SYSTEM LOGS -->
+        <section class="max-w-7xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <div class="border-4 border-black p-2 bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                <div class="bg-black text-white p-2 font-mono font-bold text-sm mb-2 flex justify-between">
+                    <span>LIVE_SYSTEM_LOGS</span>
+                    <span class="animate-pulse">● REC</span>
+                </div>
+                <div class="h-32 overflow-y-auto font-mono text-xs md:text-sm p-2 bg-gray-100 space-y-1">
+                    <div class="text-green-600">[10:42:01] User @pixel_god joined the server.</div>
+                    <div class="text-blue-600">[10:42:05] Commit pushed to main: "Fix typo in readme".</div>
+                    <div class="text-red-600">[10:42:12] CRITICAL: Coffee supply low.</div>
+                    <div class="text-gray-600">[10:42:15] Deploying chaos agent...</div>
+                    <div class="text-green-600">[10:42:22] New meme posted in #general.</div>
+                    <div class="text-purple-600">[10:42:30] Asset "logo_final_final_v3.png" uploaded.</div>
+                     <div class="text-red-600">[10:42:45] ERROR: CSS is refusing to center div.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TERMINAL SECTION -->
+        <section class="max-w-7xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <div class="bg-black text-green-500 font-mono p-6 border-4 border-gray-500 rounded-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                <div class="border-b border-green-900 pb-2 mb-4 flex justify-between select-none">
+                    <span>TERMINAL_ACCESS_V.9.0</span>
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                </div>
+                <div class="space-y-2 text-sm md:text-base">
+                     <p>> INITIATING CHAOS SEQUENCE...</p>
+                     <p>> LOADING ASSETS... [||||||||||] 100%</p>
+                     <p>> ACCESSING MAINFRAME...</p>
+                     <p class="text-red-500">> ERROR: SEGMENTATION FAULT (CORE DUMPED)</p>
+                     <p class="text-yellow-500">> WARNING: PRODUCTION DATABASE DELETED</p>
+                     <p>> SYSTEM REBOOTING...</p>
+                     <p class="typing-cursor">> READY.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Communities Section -->
+        <section id="communities" class="max-w-7xl mx-auto px-4 mb-24">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                THE SQUADS
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- C18 Card -->
+                <div class="brutal-card group hover:-translate-y-2 transition-transform reveal-on-scroll delay-100">
+                    <div class="h-48 bg-blue-500 border-b-4 border-black relative overflow-hidden flex items-center justify-center">
+                         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] opacity-30"></div>
+                         <i data-lucide="users" class="w-24 h-24 text-white drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold mb-4">C18 COMMUNITY</h3>
+                        <p class="font-medium mb-6">The disciplined side. Code reviews, hackathons, and serious full-stack discussions. Join the elite.</p>
+                        
+                        <div class="space-y-3 font-mono text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-green-400 border border-black"></div>
+                                <span>Weekly Challenges</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-green-400 border border-black"></div>
+                                <span>1,200+ Members</span>
+                            </div>
+                        </div>
+
+                        <a href="https://discord.gg/c18-i-1084189125051154513" target="_blank" class="w-full mt-8 brutal-btn py-4 bg-blue-300 hover:bg-blue-400 block text-center">
+                            ENTER C18
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NONO GANG Card -->
+                <div class="brutal-card group hover:-translate-y-2 transition-transform reveal-on-scroll delay-200">
+                    <div class="h-48 bg-pink-500 border-b-4 border-black relative overflow-hidden flex items-center justify-center">
+                         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagonal-stripes.png')] opacity-20"></div>
+                         <i data-lucide="zap" class="w-24 h-24 text-white drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold mb-4">NONO GANG</h3>
+                        <p class="font-medium mb-6">The wild side. Beta tests, exclusive drops, and pure chaos energy. Not for the faint of heart.</p>
+                        
+                        <div class="space-y-3 font-mono text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-yellow-400 border border-black"></div>
+                                <span>Exclusive Drops</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-yellow-400 border border-black"></div>
+                                <span>Chaos Mode: ON</span>
+                            </div>
+                        </div>
+
+                        <a href="https://discord.gg/QdFXbjht" target="_blank" class="w-full mt-8 brutal-btn py-4 bg-pink-300 hover:bg-pink-400 block text-center">
+                            ENTER NONO
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- HOLY WARS -->
+        <section class="max-w-7xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4">
+                <span class="w-8 h-8 bg-black"></span>
+                HOLY WARS
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border-4 border-black">
+                <div class="bg-white p-12 flex flex-col items-center justify-center text-center border-b-4 md:border-b-0 md:border-r-4 border-black hover:bg-blue-100 transition-colors cursor-pointer group">
+                    <h3 class="text-6xl font-black mb-4 group-hover:scale-110 transition-transform">TABS</h3>
+                    <p class="font-mono font-bold">THE ONLY CORRECT CHOICE</p>
+                    <div class="mt-8 text-4xl font-mono">52%</div>
+                </div>
+                <div class="bg-black text-white p-12 flex flex-col items-center justify-center text-center hover:bg-gray-900 transition-colors cursor-pointer group">
+                    <h3 class="text-6xl font-black mb-4 group-hover:scale-110 transition-transform">SPACES</h3>
+                    <p class="font-mono font-bold">FOR PSYCHOPATHS</p>
+                    <div class="mt-8 text-4xl font-mono">48%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEET THE AGENTS (Team) -->
+        <section id="team" class="max-w-7xl mx-auto px-4 mb-24">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                THE AGENTS
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Member 1 -->
+                <div class="bg-white border-2 border-black p-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all group reveal-on-scroll">
+                    <div class="aspect-square bg-gray-200 border-2 border-black mb-3 overflow-hidden">
+                        <img src="https://cdn.discordapp.com/avatars/1011869862416633857/e924005f1ec896f12e127c85f0484223.png?size=4096&ignore=true" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                    </div>
+                    <h3 class="font-bold text-lg leading-none">NAINOO</h3>
+                    <p class="font-mono text-xs text-purple-600 font-bold">FOUNDER / CHAOS</p>
+                </div>
+                <!-- Member 2 -->
+                <div class="bg-white border-2 border-black p-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all group reveal-on-scroll delay-100">
+                    <div class="aspect-square bg-gray-200 border-2 border-black mb-3 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                    </div>
+                    <h3 class="font-bold text-lg leading-none">AGENT 02</h3>
+                    <p class="font-mono text-xs text-blue-600 font-bold">BACKEND LORD</p>
+                </div>
+                <!-- Member 3 -->
+                <div class="bg-white border-2 border-black p-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all group reveal-on-scroll delay-200">
+                    <div class="aspect-square bg-gray-200 border-2 border-black mb-3 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                    </div>
+                    <h3 class="font-bold text-lg leading-none">AGENT 03</h3>
+                    <p class="font-mono text-xs text-pink-600 font-bold">PIXEL PUSHER</p>
+                </div>
+                <!-- Member 4 -->
+                <div class="bg-white border-2 border-black p-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all group reveal-on-scroll delay-300">
+                    <div class="aspect-square bg-gray-200 border-2 border-black mb-3 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                    </div>
+                    <h3 class="font-bold text-lg leading-none">AGENT 04</h3>
+                    <p class="font-mono text-xs text-yellow-600 font-bold">COMMUNITY MGR</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Grid) -->
+        <section id="projects" class="max-w-7xl mx-auto px-4 mb-24">
+             <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                PROJECTS
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="bg-white border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all reveal-on-scroll delay-100">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-black text-white px-2 py-1 font-mono text-xs font-bold">V1.0</span>
+                        <i data-lucide="folder" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">AUTH-BOT</h4>
+                    <p class="text-sm font-medium mb-4">Automated Discord verification using image recognition.</p>
+                    <div class="flex gap-2">
+                        <span class="px-2 py-1 bg-gray-200 border border-black text-xs font-bold">PYTHON</span>
+                        <span class="px-2 py-1 bg-gray-200 border border-black text-xs font-bold">AI</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all reveal-on-scroll delay-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-black text-white px-2 py-1 font-mono text-xs font-bold">V2.4</span>
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">DEV-DASH</h4>
+                    <p class="text-sm font-medium mb-4">React dashboard for managing community events.</p>
+                    <div class="flex gap-2">
+                        <span class="px-2 py-1 bg-gray-200 border border-black text-xs font-bold">REACT</span>
+                        <span class="px-2 py-1 bg-gray-200 border border-black text-xs font-bold">TAILWIND</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-black text-white border-2 border-black p-6 shadow-[4px_4px_0px_0px_#8b5cf6] hover:shadow-[6px_6px_0px_0px_#8b5cf6] hover:-translate-y-1 transition-all relative overflow-hidden reveal-on-scroll delay-300">
+                    <div class="absolute -right-4 -top-4 w-20 h-20 bg-purple-500 rounded-full blur-xl opacity-50"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-white text-black px-2 py-1 font-mono text-xs font-bold">WIP</span>
+                            <i data-lucide="lock" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">SECRET_PROJECT</h4>
+                        <p class="text-sm font-medium mb-4 text-gray-300">Classified NONO GANG experiment.</p>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-gray-800 border border-gray-600 text-xs font-bold">???</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- THE GRAVEYARD -->
+        <section class="max-w-7xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4">
+                <span class="w-8 h-8 bg-black"></span>
+                THE GRAVEYARD
+            </h2>
+            <div class="flex flex-wrap gap-6 justify-center">
+                <!-- Tombstone 1 -->
+                <div class="bg-gray-300 border-4 border-gray-500 w-64 p-6 text-center rounded-t-full shadow-[4px_4px_0px_0px_#4b5563] hover:translate-y-1 transition-transform">
+                    <div class="font-mono text-xs font-bold mb-2 text-gray-600">R.I.P</div>
+                    <h3 class="font-bold text-xl mb-2">PROJECT ATLAS</h3>
+                    <p class="text-sm mb-4">2021 - 2021</p>
+                    <p class="text-xs font-mono">"Scope creep killed it."</p>
+                </div>
+                <!-- Tombstone 2 -->
+                <div class="bg-gray-300 border-4 border-gray-500 w-64 p-6 text-center rounded-t-full shadow-[4px_4px_0px_0px_#4b5563] hover:translate-y-1 transition-transform">
+                    <div class="font-mono text-xs font-bold mb-2 text-gray-600">R.I.P</div>
+                    <h3 class="font-bold text-xl mb-2">PHP BACKEND</h3>
+                    <p class="text-sm mb-4">2019 - 2020</p>
+                    <p class="text-xs font-mono">"We don't talk about it."</p>
+                </div>
+                 <!-- Tombstone 3 -->
+                 <div class="bg-gray-300 border-4 border-gray-500 w-64 p-6 text-center rounded-t-full shadow-[4px_4px_0px_0px_#4b5563] hover:translate-y-1 transition-transform">
+                    <div class="font-mono text-xs font-bold mb-2 text-gray-600">R.I.P</div>
+                    <h3 class="font-bold text-xl mb-2">SLEEP SCHEDULE</h3>
+                    <p class="text-sm mb-4">1998 - Present</p>
+                    <p class="text-xs font-mono">"Gone but not forgotten."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: WEEKLY RITUALS -->
+        <section id="rituals" class="max-w-7xl mx-auto px-4 mb-24">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                WEEKLY RITUALS
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-0 border-4 border-black reveal-on-scroll">
+                <!-- Day 1 -->
+                <div class="p-4 border-b-4 md:border-b-0 md:border-r-4 border-black bg-purple-100 hover:bg-purple-200 transition-colors">
+                    <h3 class="font-black text-2xl mb-2">MON</h3>
+                    <p class="font-mono text-sm font-bold">CAFFEINE LOADING</p>
+                    <p class="text-xs mt-2">Relearning how to type after the weekend.</p>
+                </div>
+                <!-- Day 2 -->
+                <div class="p-4 border-b-4 md:border-b-0 md:border-r-4 border-black bg-blue-100 hover:bg-blue-200 transition-colors">
+                    <h3 class="font-black text-2xl mb-2">TUE</h3>
+                    <p class="font-mono text-sm font-bold">MERGE CONFLICTS</p>
+                    <p class="text-xs mt-2">Fighting with git. Git is winning.</p>
+                </div>
+                <!-- Day 3 -->
+                <div class="p-4 border-b-4 md:border-b-0 md:border-r-4 border-black bg-green-100 hover:bg-green-200 transition-colors">
+                    <h3 class="font-black text-2xl mb-2">WED</h3>
+                    <p class="font-mono text-sm font-bold">CODE REVIEWS</p>
+                    <p class="text-xs mt-2">Roasting junior devs (with love).</p>
+                </div>
+                <!-- Day 4 -->
+                <div class="p-4 border-b-4 md:border-b-0 md:border-r-4 border-black bg-yellow-100 hover:bg-yellow-200 transition-colors">
+                    <h3 class="font-black text-2xl mb-2">THU</h3>
+                    <p class="font-mono text-sm font-bold">PANIC MODE</p>
+                    <p class="text-xs mt-2">Realizing the sprint ends tomorrow.</p>
+                </div>
+                <!-- Day 5 -->
+                <div class="p-4 bg-red-100 hover:bg-red-200 transition-colors">
+                    <h3 class="font-black text-2xl mb-2">FRI</h3>
+                    <p class="font-mono text-sm font-bold">DEPLOY & PRAY</p>
+                    <p class="text-xs mt-2">Push to prod at 4:59 PM. Turn off phone.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: CONFESSION BOOTH -->
+        <section id="confess" class="max-w-4xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <div class="bg-black text-white p-8 border-4 border-gray-600 shadow-[8px_8px_0px_0px_#bc93f5]">
+                <h2 class="text-4xl font-bold mb-2 flex items-center gap-2">
+                    <i data-lucide="message-square" class="w-8 h-8"></i> CONFESSION BOOTH
+                </h2>
+                <p class="font-mono text-gray-400 mb-6">Anonymous. Encrypted. Judged by everyone.</p>
+                
+                <textarea id="confession-text" class="w-full bg-gray-900 border-2 border-white p-4 font-mono text-white mb-4 focus:outline-none focus:border-purple-500 h-32" placeholder="Forgive me father, for I have nested 15 ternary operators..."></textarea>
+                
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-mono text-gray-500">LAST CONFESSION: "I actually like jQuery." - 5m ago</span>
+                    <button id="send-confession" class="bg-white text-black font-bold px-6 py-2 border-2 border-gray-400 hover:bg-purple-500 hover:text-white hover:border-white transition-all shadow-[4px_4px_0px_0px_#ffffff] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">ABSOLVE ME</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: SPONSOR A BUG -->
+        <section id="sponsor" class="max-w-7xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4">
+                <span class="w-8 h-8 bg-black"></span>
+                SPONSOR A BUG
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tier 1 -->
+                <div class="bg-white border-4 border-black p-6 flex flex-col items-center text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
+                    <h3 class="text-2xl font-black mb-2">THE GLITCH</h3>
+                    <div class="text-4xl font-bold mb-4">$5</div>
+                    <p class="font-mono text-sm mb-6">We will add a random pixel that is slightly off-center.</p>
+                    <button class="brutal-btn w-full py-3 mt-auto">DONATE</button>
+                </div>
+                <!-- Tier 2 -->
+                <div class="bg-white border-4 border-black p-6 flex flex-col items-center text-center shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform transform scale-105 z-10">
+                    <div class="bg-purple-500 text-white font-bold px-4 py-1 mb-4 transform -rotate-2">MOST POPULAR</div>
+                    <h3 class="text-2xl font-black mb-2">THE CRASH</h3>
+                    <div class="text-4xl font-bold mb-4">$50</div>
+                    <p class="font-mono text-sm mb-6">We will create an infinite loop that freezes the admin dashboard.</p>
+                    <button class="brutal-btn w-full py-3 mt-auto bg-purple-300">DONATE</button>
+                </div>
+                <!-- Tier 3 -->
+                <div class="bg-white border-4 border-black p-6 flex flex-col items-center text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform">
+                    <h3 class="text-2xl font-black mb-2">THE NUKE</h3>
+                    <div class="text-4xl font-bold mb-4">$500</div>
+                    <p class="font-mono text-sm mb-6">We will delete the CSS file for 24 hours.</p>
+                    <button class="brutal-btn w-full py-3 mt-auto">DONATE</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- BOUNTY BOARD -->
+        <section id="bounties" class="max-w-7xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4">
+                <span class="w-8 h-8 bg-black"></span>
+                BOUNTY BOARD
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <div class="bg-yellow-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] rotate-1 hover:rotate-0 transition-transform relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-red-600 text-white font-bold px-4 py-1 rotate-[-2deg]">WANTED</div>
+                    <h3 class="text-3xl font-black mb-4 uppercase">Fix The Navbar</h3>
+                    <p class="font-mono font-bold mb-4">It disappears on mobile. We don't know why. We are scared to look.</p>
+                    <div class="flex justify-between items-end border-t-2 border-black pt-4">
+                        <span class="font-bold text-xl">REWARD: $50</span>
+                        <button class="brutal-btn px-4 py-2 text-sm">CLAIM</button>
+                    </div>
+                </div>
+                <div class="bg-yellow-100 border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] -rotate-1 hover:rotate-0 transition-transform relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-red-600 text-white font-bold px-4 py-1 rotate-[2deg]">WANTED</div>
+                    <h3 class="text-3xl font-black mb-4 uppercase">Center A Div</h3>
+                    <p class="font-mono font-bold mb-4">Vertically and horizontally. Without flexbox. Just kidding, use whatever.</p>
+                    <div class="flex justify-between items-end border-t-2 border-black pt-4">
+                        <span class="font-bold text-xl">REWARD: KUDOS</span>
+                        <button class="brutal-btn px-4 py-2 text-sm">CLAIM</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE VAULT -->
+        <section id="vault" class="max-w-7xl mx-auto px-4 mb-24">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                THE VAULT
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="brutal-card p-6 flex items-center gap-6 hover:bg-black hover:text-white transition-colors group cursor-pointer reveal-on-scroll">
+                    <i data-lucide="file-code" class="w-12 h-12"></i>
+                    <div>
+                        <h3 class="text-2xl font-bold">CONFIG_FILES.ZIP</h3>
+                        <p class="font-mono text-sm opacity-70">VS Code settings that make you 10x faster (allegedly).</p>
+                    </div>
+                    <i data-lucide="download" class="w-8 h-8 ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+                 <div class="brutal-card p-6 flex items-center gap-6 hover:bg-purple-500 hover:text-white transition-colors group cursor-pointer reveal-on-scroll delay-100">
+                    <i data-lucide="music" class="w-12 h-12"></i>
+                    <div>
+                        <h3 class="text-2xl font-bold">CODING_BEATS.MP3</h3>
+                        <p class="font-mono text-sm opacity-70">10 hours of lofi hip hop to debug to.</p>
+                    </div>
+                    <i data-lucide="download" class="w-8 h-8 ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </div>
+            </div>
+        </section>
+        
+        <!-- MERCH STORE (PREVIEW) -->
+        <section id="store" class="max-w-7xl mx-auto px-4 mb-24">
+             <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                THE MERCH DROP
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div class="brutal-card relative group hover:-rotate-1 transition-transform duration-300 reveal-on-scroll">
+                    <div class="absolute top-4 right-4 z-20 bg-red-600 text-white font-bold px-3 py-1 transform rotate-12 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">SOLD OUT</div>
+                    <div class="aspect-[4/3] bg-gray-200 border-b-3 border-black relative overflow-hidden">
+                        <!-- Mockup Image -->
+                        <div class="absolute inset-0 bg-black/50 z-10 flex items-center justify-center">
+                            <span class="text-white font-mono font-bold text-2xl rotate-[-12deg] border-4 border-white px-4 py-2">RESTOCKING</span>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale opacity-50">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">PROD BREAKER HOODIE</h3>
+                        <p class="font-mono text-sm mb-4 text-gray-500">For when you accidentally delete the database.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xl">$60.00</span>
+                            <button class="brutal-btn px-4 py-1 text-xs opacity-50 cursor-not-allowed">COP IT</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="brutal-card relative group hover:rotate-1 transition-transform duration-300 reveal-on-scroll delay-100">
+                    <div class="aspect-[4/3] bg-gray-200 border-b-3 border-black overflow-hidden">
+                         <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">NONO GANG CAP</h3>
+                        <p class="font-mono text-sm mb-4 text-gray-500">Hide your bad hair day.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xl">$35.00</span>
+                            <button class="brutal-btn px-4 py-1 text-xs">COP IT</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="brutal-card relative group hover:-rotate-1 transition-transform duration-300 reveal-on-scroll delay-200">
+                    <div class="aspect-[4/3] bg-gray-200 border-b-3 border-black overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511193311914-0346f16efe90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-1">CAFFEINE IV DRIP</h3>
+                        <p class="font-mono text-sm mb-4 text-gray-500">Medical grade energy delivery system.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xl">$999.00</span>
+                            <button class="brutal-btn px-4 py-1 text-xs">COP IT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAOS ROADMAP -->
+        <section id="roadmap" class="max-w-7xl mx-auto px-4 mb-24">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                CHAOS MAP
+            </h2>
+            <div class="relative border-l-4 border-black ml-4 md:ml-8 space-y-12">
+                <!-- Step 1 -->
+                <div class="relative pl-8 md:pl-12 reveal-on-scroll">
+                    <div class="absolute -left-[14px] top-2 w-6 h-6 bg-yellow-300 border-4 border-black"></div>
+                    <span class="inline-block bg-black text-white font-mono text-xs font-bold px-2 py-1 mb-2">Q1 2024</span>
+                    <h3 class="text-2xl font-bold mb-2">THE AWAKENING</h3>
+                    <p class="text-sm font-medium max-w-lg bg-white border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        Angkor Dev launches. First 100 members join C18. Several servers crash. We call it "load testing."
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative pl-8 md:pl-12 reveal-on-scroll delay-100">
+                    <div class="absolute -left-[14px] top-2 w-6 h-6 bg-pink-400 border-4 border-black"></div>
+                    <span class="inline-block bg-black text-white font-mono text-xs font-bold px-2 py-1 mb-2">Q2 2024</span>
+                    <h3 class="text-2xl font-bold mb-2">PROJECT: MAYHEM</h3>
+                    <p class="text-sm font-medium max-w-lg bg-white border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        Launch of the Auth-Bot. Nono Gang forms. Merch store opens and immediately sells out of "I broke prod" stickers.
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative pl-8 md:pl-12 reveal-on-scroll delay-200">
+                    <div class="absolute -left-[14px] top-2 w-6 h-6 bg-blue-400 border-4 border-black"></div>
+                    <span class="inline-block bg-black text-white font-mono text-xs font-bold px-2 py-1 mb-2">Q3 2024</span>
+                    <h3 class="text-2xl font-bold mb-2">GLOBAL DOMINATION</h3>
+                    <p class="text-sm font-medium max-w-lg bg-white border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        Hackathon V1. 1,000 participants. 0 sleep. Winner gets a lifetime supply of energy drinks and a mechanical keyboard.
+                    </p>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative pl-8 md:pl-12 reveal-on-scroll delay-300">
+                    <div class="absolute -left-[14px] top-2 w-6 h-6 bg-purple-400 border-4 border-black animate-pulse"></div>
+                    <span class="inline-block bg-purple-500 text-white font-mono text-xs font-bold px-2 py-1 mb-2">FUTURE</span>
+                    <h3 class="text-2xl font-bold mb-2">???</h3>
+                    <p class="text-sm font-medium max-w-lg bg-white border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] opacity-70">
+                        [REDACTED]. Prepare your wallets. Prepare your minds.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE ARSENAL SECTION (Tech Stack) -->
+        <section id="arsenal" class="max-w-7xl mx-auto px-4 mb-24">
+             <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                THE ARSENAL
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Stack Item 1 -->
+                <div class="brutal-card p-4 flex flex-col items-center justify-center gap-2 hover:-rotate-3 transition-transform reveal-on-scroll">
+                    <i data-lucide="code-2" class="w-8 h-8 text-blue-500"></i>
+                    <span class="font-mono font-bold">REACT</span>
+                </div>
+                <!-- Stack Item 2 -->
+                <div class="brutal-card p-4 flex flex-col items-center justify-center gap-2 hover:rotate-3 transition-transform reveal-on-scroll delay-100">
+                    <i data-lucide="wind" class="w-8 h-8 text-cyan-400"></i>
+                    <span class="font-mono font-bold">TAILWIND</span>
+                </div>
+                <!-- Stack Item 3 -->
+                <div class="brutal-card p-4 flex flex-col items-center justify-center gap-2 hover:-rotate-3 transition-transform reveal-on-scroll delay-200">
+                    <i data-lucide="server" class="w-8 h-8 text-green-500"></i>
+                    <span class="font-mono font-bold">NODE.JS</span>
+                </div>
+                 <!-- Stack Item 4 -->
+                 <div class="brutal-card p-4 flex flex-col items-center justify-center gap-2 hover:rotate-3 transition-transform reveal-on-scroll delay-300">
+                    <i data-lucide="coffee" class="w-8 h-8 text-yellow-600"></i>
+                    <span class="font-mono font-bold">CAFFEINE</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonials" class="max-w-7xl mx-auto px-4 mb-24">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+               <span class="w-8 h-8 bg-black"></span>
+               LOVE & HATE
+           </h2>
+           <div class="columns-1 md:columns-3 gap-6 space-y-6">
+               <!-- Card 1 -->
+               <div class="brutal-card p-6 break-inside-avoid reveal-on-scroll">
+                   <p class="font-mono text-sm mb-4">"My eyes are bleeding but I can't look away. 10/10."</p>
+                   <div class="flex items-center gap-3">
+                       <div class="w-8 h-8 bg-gray-300 rounded-full border border-black"></div>
+                       <span class="font-bold text-sm">@dev_chad</span>
+                   </div>
+               </div>
+               <!-- Card 2 -->
+               <div class="brutal-card p-6 break-inside-avoid bg-black text-white reveal-on-scroll delay-100">
+                    <p class="font-mono text-sm mb-4">"Why is everything so loud? I feel like this website is yelling at me."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-gray-700 rounded-full border border-white"></div>
+                        <span class="font-bold text-sm">@quiet_design_fan</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="brutal-card p-6 break-inside-avoid reveal-on-scroll delay-200">
+                    <p class="font-mono text-sm mb-4">"Finally, a dev community that doesn't take itself too seriously. C18 for life."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-blue-300 rounded-full border border-black"></div>
+                        <span class="font-bold text-sm">@code_ninja_99</span>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="brutal-card p-6 break-inside-avoid transform rotate-1 reveal-on-scroll">
+                    <p class="font-mono text-sm mb-4">"The Auth-Bot saved my discord server. The sarcasm was free."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-pink-300 rounded-full border border-black"></div>
+                        <span class="font-bold text-sm">@discord_admin</span>
+                    </div>
+                </div>
+           </div>
+       </section>
+
+        <!-- WALL OF SHAME -->
+        <section id="shame" class="max-w-7xl mx-auto px-4 mb-24">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                WALL OF SHAME
+            </h2>
+            <div class="bg-red-100 border-4 border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] reveal-on-scroll">
+                <div class="flex items-center justify-between mb-4 border-b-2 border-black pb-2">
+                    <h3 class="font-bold text-xl uppercase text-red-600">Recent Incident Report #921</h3>
+                    <span class="font-mono text-xs font-bold">SEVERITY: CRITICAL</span>
+                </div>
+                <div class="font-mono text-sm bg-white border-2 border-black p-4 mb-4">
+                    <span class="text-gray-500">// Who pushed this to master?</span><br>
+                    <span class="text-blue-600">if</span> (user.isDeleted) {<br>
+                    &nbsp;&nbsp;<span class="text-green-600">return</span> true;<br>
+                    } <span class="text-blue-600">else</span> {<br>
+                    &nbsp;&nbsp;<span class="text-gray-500">// TODO: Fix this later</span><br>
+                    &nbsp;&nbsp;deleteAllUsers();<br>
+                    }
+                </div>
+                <div class="flex justify-end">
+                    <button class="brutal-btn px-4 py-2 text-xs bg-red-400">BLAME JUNIOR DEV</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANIFESTO SECTION -->
+        <section id="manifesto" class="bg-yellow-300 border-y-4 border-black py-24 mb-24 relative overflow-hidden reveal-on-scroll">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+            <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+                <div class="inline-block bg-black text-white px-4 py-1 font-mono font-bold text-sm mb-6 transform -rotate-2">
+                    OUR PHILOSOPHY
+                </div>
+                <h2 class="text-6xl md:text-7xl font-bold leading-none mb-8 tracking-tighter">
+                    WE DON'T JUST WRITE CODE. <br>
+                    WE WRITE <span class="text-purple-600" style="-webkit-text-stroke: 2px black;">HISTORY</span>.
+                </h2>
+                <p class="text-xl font-medium max-w-2xl mx-auto border-4 border-black p-6 bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                    Normal is boring. Clean code is a myth. We embrace the chaos of development, ship fast, break things, and build them back stronger.
+                </p>
+            </div>
+        </section>
+
+        <!-- LATEST RANTS (Blog) -->
+        <section id="rants" class="max-w-7xl mx-auto px-4 mb-24">
+            <h2 class="text-5xl font-bold mb-12 flex items-center gap-4 reveal-on-scroll">
+                <span class="w-8 h-8 bg-black"></span>
+                LATEST RANTS
+            </h2>
+            <div class="flex flex-col gap-4">
+                <!-- Rant 1 -->
+                <a href="#" class="block bg-white border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all group reveal-on-scroll">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="font-mono text-xs font-bold text-gray-500 mb-2 block">12 OCT 2024</span>
+                            <h3 class="text-2xl font-bold group-hover:text-purple-600 transition-colors">Why Your Clean Architecture is Overkill</h3>
+                        </div>
+                        <i data-lucide="arrow-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all"></i>
+                    </div>
+                </a>
+                <!-- Rant 2 -->
+                <a href="#" class="block bg-white border-2 border-black p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all group reveal-on-scroll delay-100">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="font-mono text-xs font-bold text-gray-500 mb-2 block">08 OCT 2024</span>
+                            <h3 class="text-2xl font-bold group-hover:text-blue-600 transition-colors">I Deleted Prod DB (And You Can Too)</h3>
+                        </div>
+                        <i data-lucide="arrow-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="max-w-3xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <h2 class="text-5xl font-bold mb-12 flex justify-center items-center gap-4 text-center">
+                FAQ
+            </h2>
+            <div class="space-y-4">
+                <details class="bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group open:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">
+                    <summary class="font-bold text-lg p-6 flex justify-between items-center">
+                        <span>IS THIS A REAL COMPANY?</span>
+                        <span class="group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-6 pt-0 font-medium text-gray-700 border-t-2 border-dashed border-black mt-2">
+                        Define "real". Do we write code? Yes. Do we exist in the physical plane? Debatable. We are a collective of digital chaos agents.
+                    </div>
+                </details>
+                <details class="bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group open:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">
+                    <summary class="font-bold text-lg p-6 flex justify-between items-center">
+                        <span>CAN I HIRE YOU?</span>
+                        <span class="group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-6 pt-0 font-medium text-gray-700 border-t-2 border-dashed border-black mt-2">
+                        Depends. Is your project boring? If yes, then no. If it involves breaking barriers, high risks, and potential internet fame, then slide into our DMs.
+                    </div>
+                </details>
+                <details class="bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group open:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer">
+                    <summary class="font-bold text-lg p-6 flex justify-between items-center">
+                        <span>WHY DOES THE SITE LOOK BROKEN?</span>
+                        <span class="group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="p-6 pt-0 font-medium text-gray-700 border-t-2 border-dashed border-black mt-2">
+                        It's not broken, it's <span class="font-bold">ART</span>. Also, CSS is hard.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- NEW: SELLOUT ZONE -->
+        <section class="max-w-7xl mx-auto px-4 mb-24 reveal-on-scroll">
+            <div class="border-t-4 border-black pt-12">
+                <p class="font-mono text-center mb-8 font-bold">POWERED BY (NOT REALLY)</p>
+                <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="text-3xl font-bold font-mono flex items-center gap-2"><i data-lucide="coffee" class="w-8 h-8"></i> CAFFEINE</div>
+                    <div class="text-3xl font-bold font-mono flex items-center gap-2"><i data-lucide="copy" class="w-8 h-8"></i> STACKOVERFLOW</div>
+                    <div class="text-3xl font-bold font-mono flex items-center gap-2"><i data-lucide="bot" class="w-8 h-8"></i> CHATGPT</div>
+                    <div class="text-3xl font-bold font-mono flex items-center gap-2"><i data-lucide="frown" class="w-8 h-8"></i> IMPOSTER SYNDROME</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER SECTION -->
+        <section id="newsletter" class="max-w-4xl mx-auto px-4 mb-24 text-center reveal-on-scroll">
+            <h2 class="text-5xl font-bold mb-6 flex justify-center items-center gap-4">
+                JOIN THE CULT
+            </h2>
+            <p class="font-mono mb-8">Get exclusive drops, leak updates, and pure chaos in your inbox.</p>
+            
+            <div class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                <input type="email" placeholder="YOUR@EMAIL.COM" class="brutal-input flex-grow">
+                <button class="brutal-btn px-8 py-3 whitespace-nowrap">
+                    SUBSCRIBE
+                </button>
+            </div>
+            <p class="text-xs font-mono mt-4 text-gray-500">* We promise not to spam (much).</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black text-white py-16 border-t-4 border-purple-500 reveal-on-scroll">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-8xl font-bold mb-8 tracking-tighter hover:text-purple-400 transition-colors cursor-default">ANGKOR DEV</h2>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-8 md:gap-16 font-mono font-bold text-lg mb-12">
+                    <a href="#" class="hover:underline decoration-4 underline-offset-4 decoration-purple-500">GITHUB</a>
+                    <a href="#" class="hover:underline decoration-4 underline-offset-4 decoration-blue-500">DISCORD</a>
+                    <a href="#" class="hover:underline decoration-4 underline-offset-4 decoration-pink-500">TWITTER</a>
+                    <a href="#" class="hover:underline decoration-4 underline-offset-4 decoration-yellow-500">EMAIL</a>
+                </div>
+
+                <p class="font-mono text-sm text-gray-400">
+                    &copy; 2024 ANGKOR DEVELOPMENT. MADE WITH CHAOS.
+                </p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // CHAOS MODE LOGIC
+        const chaosColors = [
+            '#f0f0f0', '#ffde03', '#ff99c8', '#a9def9', '#e4c1f9', '#d4d4d4', '#ccfbf1'
+        ];
+        const chaosAccents = [
+            '#bc93f5', '#ff4d4d', '#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#6366f1'
+        ];
+
+        function triggerChaos() {
+            const root = document.documentElement;
+            
+            // Randomly select colors
+            const randomBg = chaosColors[Math.floor(Math.random() * chaosColors.length)];
+            const randomMain = chaosAccents[Math.floor(Math.random() * chaosAccents.length)];
+            
+            // Apply variables
+            root.style.setProperty('--bg-color', randomBg);
+            root.style.setProperty('--main-color', randomMain);
+            
+            // Shake the body slightly
+            document.body.style.transform = `rotate(${Math.random() * 2 - 1}deg)`;
+            setTimeout(() => {
+                document.body.style.transform = 'none';
+            }, 100);
+        }
+
+        // Add trigger to the Logo
+        document.getElementById('chaos-trigger').addEventListener('click', triggerChaos);
+
+        // SCROLL REVEAL ANIMATION
+        // This observer triggers the 'reveal-visible' class when elements enter the screen
+        const observerOptions = {
+            threshold: 0.15, // Trigger when 15% of the element is visible
+            rootMargin: '0px 0px -50px 0px' // Offset slightly so it triggers before the very bottom
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                    // Optional: Stop observing once revealed so it doesn't animate out
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Select all elements to reveal
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // CONFESSION BOOTH LOGIC
+        document.getElementById('send-confession').addEventListener('click', async () => {
+            const text = document.getElementById('confession-text').value;
+            if (!text) return alert("Sin cannot be empty.");
+            
+            try {
+                await fetch("https://discord.com/api/webhooks/1434483445161267251/WuQVw_JXUBh8Zww1CWOsmEu91IN23RDArJtzOKHbGBvJS8NYFi3xjinWZrAhsre9i8En", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ content: "Anonymous Confession: " + text })
+                });
+                alert("Your sins have been recorded.");
+                document.getElementById('confession-text').value = "";
+            } catch (e) {
+                alert("Divine error. Try again.");
+            }
+        });
+    </script>
+</body>
+</html>
